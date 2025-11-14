@@ -4,8 +4,14 @@ const { Schema } = mongoose;
 
 const CardSchema = new Schema({
   name: String,
-  url: String,
-  id: Number,
+  url: {
+    type: String,
+    unique: true,
+  },
+  id: {
+    type: Number,
+    unique: true,
+  },
   created: {
     type: Date,
     default: Date.now,

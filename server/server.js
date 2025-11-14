@@ -11,10 +11,8 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI;
 
-// Middleware
 app.use(express.json());
 
-// Connect to MongoDB
 mongoose
     .connect(MONGO_URI, {
         useNewUrlParser: true,
@@ -23,14 +21,15 @@ mongoose
     .then(() => console.log("MongoDB connected"))
     .catch((err) => console.error(err));
 
-// Routes
 app.get("/api/cards/:number", async (req, res) => {
-    const cards = await CardModel.find().sort({ created: "desc" });
+    const cards = await CardModel.find().limit(req.params.number);
+    console.log(cards);
     return res.json(cards);
 });
 
 app.post("/api/card", async (req, res) => {
     const { name, url} = req.body;
+    console.log(name, url);
     const id = await CardModel.countDocuments();
     const newCard = new CardModel({ name, url, id });
     await newCard.save();
